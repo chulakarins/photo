@@ -18,40 +18,40 @@
         </div>
         <canvas id="preview-canvas" style="display:none"></canvas>
         <div class="preview-toggle" id="preview-toggle" style="display:none">
-          <button class="toggle-btn active" data-view="cyanotype">蓝晒</button>
-          <button class="toggle-btn" data-view="original">原图</button>
+          <button type="button" class="toggle-btn active" data-view="cyanotype">蓝晒</button>
+          <button type="button" class="toggle-btn" data-view="original">原图</button>
         </div>
       </div>
       <div class="control-panel" id="control-panel">
         <div class="upload-zone" id="upload-zone">
-          <button class="btn-upload" id="btn-upload">选择照片</button>
+          <button type="button" class="btn-upload" id="btn-upload">选择照片</button>
           <p class="upload-hint">或拖拽图片到此处</p>
           <input type="file" accept="image/jpeg,image/png,image/webp" id="file-input" style="display:none">
         </div>
         <div class="sliders" id="sliders" style="display:none">
           <div class="slider-group">
             <div class="slider-header">
-              <label>蓝调深度</label>
+              <label for="slider-depth">蓝调深度</label>
               <span class="slider-value" id="val-depth">60%</span>
             </div>
             <input type="range" id="slider-depth" min="0" max="100" value="60">
           </div>
           <div class="slider-group">
             <div class="slider-header">
-              <label>纹理强度</label>
+              <label for="slider-texture">纹理强度</label>
               <span class="slider-value" id="val-texture">30%</span>
             </div>
             <input type="range" id="slider-texture" min="0" max="100" value="30">
           </div>
           <div class="slider-group">
             <div class="slider-header">
-              <label>做旧程度</label>
+              <label for="slider-aging">做旧程度</label>
               <span class="slider-value" id="val-aging">15%</span>
             </div>
             <input type="range" id="slider-aging" min="0" max="100" value="15">
           </div>
         </div>
-        <button class="btn-export" id="btn-export" style="display:none">导出图片</button>
+        <button type="button" class="btn-export" id="btn-export" style="display:none">导出图片</button>
       </div>
     </div>
     <div class="toast" id="toast" style="display:none"></div>
