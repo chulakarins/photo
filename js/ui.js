@@ -12,6 +12,7 @@ const UI = (() => {
     onExport: null,
     onToggleView: null,
   };
+  let toastTimer = null;
 
   // ---- init ----
 
@@ -72,8 +73,11 @@ const UI = (() => {
       e.preventDefault();
       zone.classList.add('drag-over');
     });
-    zone.addEventListener('dragleave', () => {
-      zone.classList.remove('drag-over');
+    zone.addEventListener('dragleave', (e) => {
+      // Only remove if actually leaving the zone (not entering a child)
+      if (!zone.contains(e.relatedTarget)) {
+        zone.classList.remove('drag-over');
+      }
     });
     zone.addEventListener('drop', (e) => {
       e.preventDefault();
@@ -138,6 +142,7 @@ const UI = (() => {
 
   /** Draw an Image or Canvas onto the preview canvas, fitting within bounds */
   function setPreview(source) {
+    if (!source || !source.width || !source.height) return;
     const container = els.previewPanel;
     const maxW = container.clientWidth * 0.9;
     const maxH = container.clientHeight * 0.85;
@@ -166,8 +171,8 @@ const UI = (() => {
   function showToast(msg) {
     els.toast.textContent = msg;
     els.toast.style.display = '';
-    clearTimeout(els.toast._timer);
-    els.toast._timer = setTimeout(() => {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
       els.toast.style.display = 'none';
     }, 2500);
   }
