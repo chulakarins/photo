@@ -28,6 +28,14 @@ const CYANOTYPE = (() => {
     return 1 / (1 + Math.exp(-s * (x - 0.5)));
   }
 
+  // Deterministic pseudo-random from pixel position (stable grain)
+  function pixelNoise(x, y) {
+    let h = x * 374761393 + y * 668265263 + 123456789;
+    h = (h ^ (h >> 13)) * 1274126177;
+    h = h ^ (h >> 16);
+    return (h & 0x7fffffff) / 0x7fffffff;
+  }
+
   // ---- main pipeline ----
 
   /**
@@ -52,6 +60,9 @@ const CYANOTYPE = (() => {
       let g = src[i + 1];
       let b = src[i + 2];
 
+      const px = (i / 4) % w;
+      const py = Math.floor((i / 4) / w);
+
       // 1. Desaturate (luminance-preserving)
       let gray = 0.299 * r + 0.587 * g + 0.114 * b;
 
@@ -72,7 +83,7 @@ const CYANOTYPE = (() => {
 
       // 4. Procedural paper grain (per-pixel noise)
       if (textureIntensity > 0) {
-        const noise = (Math.random() - 0.5) * textureIntensity * 100;
+        const noise = (pixelNoise(px, py) - 0.5) * textureIntensity * 100;
         r = clamp(r + noise, 0, 255);
         g = clamp(g + noise, 0, 255);
         b = clamp(b + noise, 0, 255);
