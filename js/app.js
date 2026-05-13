@@ -4,7 +4,7 @@ const App = (() => {
 
   // ---- state ----
   let originalImage = null;    // HTMLImageElement — the loaded photo
-  let originalImageData = null; // ImageData of the loaded photo (for original toggle)
+
   let currentParams = {
     blueDepth: 0.6,
     textureIntensity: 0.3,
@@ -27,18 +27,11 @@ const App = (() => {
 
   function _handleFile(file) {
     const reader = new FileReader();
+    reader.onerror = () => UI.showToast('文件读取失败');
     reader.onload = (e) => {
       const img = new Image();
       img.onload = () => {
         originalImage = img;
-        // Extract original ImageData for "original" toggle
-        const c = document.createElement('canvas');
-        c.width = img.width;
-        c.height = img.height;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-        originalImageData = ctx.getImageData(0, 0, img.width, img.height);
-
         UI.showEditor();
         _renderPreview();
       };
@@ -96,7 +89,7 @@ const App = (() => {
   // ---- view toggle ----
 
   function _handleToggleView(view) {
-    currentView = view;
+    currentView = (view === 'original') ? 'original' : 'cyanotype';
     _renderPreview();
   }
 
@@ -125,17 +118,17 @@ const App = (() => {
     // Trigger download
     if (off.toBlob) {
       off.toBlob((blob) => {
+        if (!blob) { UI.showToast('导出失败'); return; }
         const url = URL.createObjectURL(blob);
         _download(url, 'cyanotype.png');
         URL.revokeObjectURL(url);
+        UI.showToast('导出完成');
       }, 'image/png');
     } else {
-      // Fallback for older browsers
       const url = off.toDataURL('image/png');
       _download(url, 'cyanotype.png');
+      UI.showToast('导出完成');
     }
-
-    UI.showToast('导出完成');
   }
 
   function _download(url, filename) {
