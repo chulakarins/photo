@@ -44,7 +44,7 @@ const UI = (() => {
   // ---- file upload ----
 
   function _bindUpload() {
-    els.btnUpload.addEventListener('click', () => els.fileInput.click());
+    // Label for="file-input" handles triggering natively — no JS click needed
     els.fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) _handleFile(file);
@@ -135,7 +135,6 @@ const UI = (() => {
     els.previewEmpty.style.display = 'none';
     els.previewCanvas.style.display = '';
     els.previewToggle.style.display = '';
-    els.uploadZone.style.display = 'none';
     els.sliders.style.display = '';
     els.btnExport.style.display = '';
   }
