@@ -4,8 +4,8 @@
 const CYANOTYPE = (() => {
 
   // Prussian blue gradient endpoints
-  const DARK  = [8, 30, 55];    // deep Prussian blue (shadows)
-  const LIGHT = [245, 250, 255]; // blue-white (highlights)
+  const DARK  = [5, 18, 72];     // deep Prussian blue (shadows) — richer, less green
+  const LIGHT = [185, 215, 248]; // blue-white (highlights) — noticeably blue-tinted
 
   // ---- helpers ----
 

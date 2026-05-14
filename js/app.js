@@ -6,7 +6,7 @@ const App = (() => {
   let originalImage = null;    // HTMLImageElement — the loaded photo
 
   let currentParams = {
-    blueDepth: 0.6,
+    blueDepth: 0.7,
     textureIntensity: 0.3,
     aging: 0.15,
   };
