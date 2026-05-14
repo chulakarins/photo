@@ -22,15 +22,16 @@ const UI = (() => {
     els.previewCanvas  = $('#preview-canvas');
     els.previewToggle  = $('#preview-toggle');
     els.uploadZone     = $('#upload-zone');
-    els.btnUpload      = $('#btn-upload');
-    els.fileInput      = $('#file-input');
+    els.fileInput      = document.getElementById('file-input');
     els.sliders        = $('#sliders');
     els.sliderDepth    = $('#slider-depth');
     els.sliderTexture  = $('#slider-texture');
     els.sliderAging    = $('#slider-aging');
+    els.sliderNegative = $('#slider-negative');
     els.valDepth       = $('#val-depth');
     els.valTexture     = $('#val-texture');
     els.valAging       = $('#val-aging');
+    els.valNegative    = $('#val-negative');
     els.btnExport      = $('#btn-export');
     els.toast          = $('#toast');
 
@@ -45,6 +46,7 @@ const UI = (() => {
 
   function _bindUpload() {
     // Label for="file-input" handles triggering natively — no JS click needed
+    if (!els.fileInput) return;
     els.fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) _handleFile(file);
@@ -92,19 +94,22 @@ const UI = (() => {
   function _bindSliders() {
     const onChange = () => {
       const params = {
-        blueDepth:         parseInt(els.sliderDepth.value)   / 100,
-        textureIntensity:  parseInt(els.sliderTexture.value) / 100,
-        aging:             parseInt(els.sliderAging.value)   / 100,
+        blueDepth:         parseInt(els.sliderDepth.value)    / 100,
+        textureIntensity:  parseInt(els.sliderTexture.value)  / 100,
+        aging:             parseInt(els.sliderAging.value)    / 100,
+        negativeStrength:  parseInt(els.sliderNegative.value) / 100,
       };
       els.valDepth.textContent   = Math.round(params.blueDepth * 100) + '%';
       els.valTexture.textContent = Math.round(params.textureIntensity * 100) + '%';
       els.valAging.textContent   = Math.round(params.aging * 100) + '%';
+      els.valNegative.textContent = Math.round(params.negativeStrength * 100) + '%';
       if (callbacks.onSliderChange) callbacks.onSliderChange(params);
     };
 
     els.sliderDepth.addEventListener('input', onChange);
     els.sliderTexture.addEventListener('input', onChange);
     els.sliderAging.addEventListener('input', onChange);
+    els.sliderNegative.addEventListener('input', onChange);
   }
 
   // ---- export ----

@@ -63,6 +63,14 @@ const CYANOTYPE = (() => {
       const px = (i / 4) % w;
       const py = Math.floor((i / 4) / w);
 
+      // 0. Negative inversion (simulate cyanotype negative step)
+      const neg = params.negativeStrength || 0;
+      if (neg > 0) {
+        r = Math.round(lerp(r, 255 - r, neg));
+        g = Math.round(lerp(g, 255 - g, neg));
+        b = Math.round(lerp(b, 255 - b, neg));
+      }
+
       // 1. Desaturate (luminance-preserving)
       let gray = 0.299 * r + 0.587 * g + 0.114 * b;
 

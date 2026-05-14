@@ -9,6 +9,7 @@ const App = (() => {
     blueDepth: 0.7,
     textureIntensity: 0.3,
     aging: 0.15,
+    negativeStrength: 0.5,
   };
   let currentView = 'cyanotype'; // 'cyanotype' | 'original'
   let debounceTimer = null;
